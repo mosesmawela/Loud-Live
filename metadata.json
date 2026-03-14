@@ -1,0 +1,5 @@
+{
+  "name": "Loud Live Artist OS",
+  "description": "A comprehensive artist operating system for Loud Live, featuring an artist submission portal, AI scoring engine, and admin pipeline dashboard.",
+  "requestFramePermissions": []
+}

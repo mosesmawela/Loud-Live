@@ -1,0 +1,79 @@
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { RetroWindow } from "@/components/ui/retro-window";
+import { Users, Music, Calendar, TrendingUp, DollarSign } from "lucide-react";
+
+export default function AdminPipeline() {
+  const [artists, setArtists] = useState([]);
+
+  useEffect(() => {
+    fetch("/api/admin/artists")
+      .then(res => res.json())
+      .then(data => setArtists(data))
+      .catch(err => console.error("Failed to fetch pipeline", err));
+  }, []);
+
+  const stages = [
+    "New Submission",
+    "Under Review",
+    "Shortlisted",
+    "Strategy Meeting",
+    "Offer Stage",
+    "Signed"
+  ];
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-3xl font-black uppercase tracking-tight mb-8">Artist Pipeline</h1>
+
+      <div className="flex gap-4 overflow-x-auto pb-8">
+        {stages.map((stage) => (
+          <div key={stage} className="min-w-[300px] flex-1">
+            <div className="bg-black text-white p-3 font-bold uppercase text-xs tracking-wider mb-4 border-b-4 border-[#CCFF00]">
+              {stage}
+            </div>
+            <div className="space-y-4">
+              {artists.filter((a: any) => a.stage === stage).map((artist: any) => (
+                <ArtistCard key={artist.id} artist={artist} />
+              ))}
+              {artists.filter((a: any) => a.stage === stage).length === 0 && (
+                <div className="text-center py-8 text-zinc-400 text-xs font-mono border-2 border-dashed border-zinc-200">
+                  No Artists
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ArtistCard({ artist }: any) {
+  return (
+    <motion.div 
+      layoutId={artist.id}
+      className="bg-white border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] hover:shadow-[4px_4px_0px_0px_#CCFF00] transition-all cursor-grab active:cursor-grabbing"
+    >
+      <div className="flex justify-between items-start mb-2">
+        <h3 className="font-bold text-sm">{artist.name}</h3>
+        <span className="text-[10px] bg-zinc-100 px-2 py-1 rounded-full font-mono text-zinc-500">
+          {artist.genre}
+        </span>
+      </div>
+      <div className="flex items-center gap-2 text-xs text-zinc-500 mb-3">
+        <span className="truncate">{artist.location}</span>
+      </div>
+      
+      <div className="border-t border-zinc-100 pt-2 flex justify-between items-center">
+        <div className="flex items-center gap-1">
+          <div className="w-2 h-2 rounded-full bg-[#CCFF00]"></div>
+          <span className="text-[10px] font-bold">Score: {artist.commercial_score}/10</span>
+        </div>
+        <button className="text-[10px] uppercase font-bold hover:text-[#CCFF00] transition-colors">
+          View Details
+        </button>
+      </div>
+    </motion.div>
+  );
+}

@@ -172,51 +172,152 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-32 px-6 relative">
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-card rounded-[3rem] border border-border shadow-xl p-12 md:p-20 text-center space-y-10 relative overflow-hidden group">
-            <BorderBeam size={400} duration={12} colorFrom="transparent" colorTo="var(--color-accent)" className="opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            
-            <div className="relative z-10 space-y-8">
-              <h2 className="text-5xl md:text-7xl font-medium tracking-tight leading-tight flex flex-col items-center justify-center">
-                <LineMaskReveal text="Ready to" />
-                <span className="text-muted-foreground"><LineMaskReveal text="Level Up?" delay={0.2} /></span>
-              </h2>
-              <motion.p 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.8 }}
-                className="text-xl text-muted-foreground max-w-2xl mx-auto"
-              >
-                Join the roster of South Africa's most exciting independent talent.
-              </motion.p>
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.6, duration: 0.8 }}
-                className="flex flex-col md:flex-row gap-4 justify-center pt-8"
-              >
-                <Link to="/book" className="w-full md:w-auto">
-                  <Button className="w-full md:w-auto h-14 px-10 text-lg rounded-full bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg shadow-accent/20">
-                    Book an Artist
-                  </Button>
-                </Link>
-                <Link to="/contact" className="w-full md:w-auto">
-                  <Button variant="outline" className="w-full md:w-auto h-14 px-10 text-lg rounded-full border-border hover:bg-muted hover:scale-105 transition-all duration-300">
-                    Work With Us
-                  </Button>
-                </Link>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
+       {/* Newsletter Section */}
+       <section className="py-20 px-6 relative">
+         <div className="max-w-4xl mx-auto text-center space-y-8">
+           <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-4">
+             <LineMaskReveal text="Stay Updated" />
+           </h2>
+           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+             Get the latest news, releases, and industry insights delivered to your inbox.
+           </p>
+           <form className="flex flex-col md:flex-row items-center gap-4 max-w-xl mx-auto">
+             <input 
+               type="email" 
+               placeholder="Enter your email address" 
+               className="flex-1 min-w-[200px] bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-accent rounded-xl h-12 px-6"
+               required
+             />
+             <Button type="submit" className="h-12 px-8 bg-foreground text-background hover:bg-foreground/90 rounded-xl transition-all duration-300">
+               Subscribe
+             </Button>
+           </form>
+         </div>
+       </section>
+       
+       {/* Testimonials Section */}
+       <section className="py-20 px-6 relative">
+         <div className="max-w-5xl mx-auto space-y-10">
+           <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-8">
+             <LineMaskReveal text="What Artists Say" />
+           </h2>
+           
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+             {/* These will be populated with real testimonials via CMS */}
+             <motion.div 
+               initial={{ opacity: 0, y: 20 }}
+               animate={{ opacity: 1, y: 0 }}
+               transition={{ delay: 0.2 }}
+               className="bg-card rounded-3xl border border-border p-6 space-y-4"
+             >
+               <p className="text-muted-foreground italic">
+                 "Loud Live Ent. transformed my career from local gigs to international festivals. Their distribution and PR teams are unmatched in SA."
+               </p>
+               <div className="flex items-center space-x-4">
+                 <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center text-foreground">
+                   <Users size={16} />
+                 </div>
+                 <div className="space-y-1">
+                   <p className="text-sm font-medium text-foreground">Artist Name</p>
+                   <p className="text-xs text-muted-foreground">Independent Musician</p>
+                 </div>
+               </div>
+             </motion.div>
+             
+             <motion.div 
+               initial={{ opacity: 0, y: 20 }}
+               animate={{ opacity: 1, y: 0 }}
+               transition={{ delay: 0.4 }}
+               className="bg-card rounded-3xl border border-border p-6 space-y-4"
+             >
+               <p className="text-muted-foreground italic">
+                 "The management team at Loud Live Ent. helped me secure sync deals and build a sustainable career. They treat artists like family."
+               </p>
+               <div className="flex items-center space-x-4">
+                 <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center text-foreground">
+                   <Users size={16} />
+                 </div>
+                 <div className="space-y-1">
+                   <p className="text-sm font-medium text-foreground">Another Artist</p>
+                   <p className="text-xs text-muted-foreground">Hip-Hop/Rap</p>
+                 </div>
+               </div>
+             </motion.div>
+             
+             <motion.div 
+               initial={{ opacity: 0, y: 20 }}
+               animate={{ opacity: 1, y: 0 }}
+               transition={{ delay: 0.6 }}
+               className="bg-card rounded-3xl border border-border p-6 space-y-4"
+             >
+               <p className="text-muted-foreground italic">
+                 "From release strategy to tour booking, Loud Live Ent. provides comprehensive support that lets me focus on creating music."
+               </p>
+               <div className="flex items-center space-x-4">
+                 <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center text-foreground">
+                   <Users size={16} />
+                 </div>
+                 <div className="space-y-1">
+                   <p className="text-sm font-medium text-foreground">Third Artist</p>
+                   <p className="text-xs text-muted-foreground">Afro House Producer</p>
+                 </div>
+               </div>
+             </motion.div>
+           </div>
+           
+           <div className="text-center mt-8">
+             <p className="text-sm text-muted-foreground">
+               Want to share your experience? <a href="/contact" className="text-accent hover:underline">Get in touch</a>
+             </p>
+           </div>
+         </div>
+       </section>
+       
+       {/* CTA Section */}
+       <section className="py-32 px-6 relative">
+         <div className="max-w-5xl mx-auto">
+           <div className="bg-card rounded-[3rem] border border-border shadow-xl p-12 md:p-20 text-center space-y-10 relative overflow-hidden group">
+             <BorderBeam size={400} duration={12} colorFrom="transparent" colorTo="var(--color-accent)" className="opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+             
+             <div className="relative z-10 space-y-8">
+               <h2 className="text-5xl md:text-7xl font-medium tracking-tight leading-tight flex flex-col items-center justify-center">
+                 <LineMaskReveal text="Ready to" />
+                 <span className="text-muted-foreground"><LineMaskReveal text="Level Up?" delay={0.2} /></span>
+               </h2>
+               <motion.p 
+                 initial={{ opacity: 0, y: 20 }}
+                 whileInView={{ opacity: 1, y: 0 }}
+                 viewport={{ once: true }}
+                 transition={{ delay: 0.4, duration: 0.8 }}
+                 className="text-xl text-muted-foreground max-w-2xl mx-auto"
+               >
+                 Join the roster of South Africa's most exciting independent talent.
+               </motion.p>
+               <motion.div 
+                 initial={{ opacity: 0, y: 20 }}
+                 whileInView={{ opacity: 1, y: 0 }}
+                 viewport={{ once: true }}
+                 transition={{ delay: 0.6, duration: 0.8 }}
+                 className="flex flex-col md:flex-row gap-4 justify-center pt-8"
+               >
+                 <Link to="/book" className="w-full md:w-auto">
+                   <Button className="w-full md:w-auto h-14 px-10 text-lg rounded-full bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg shadow-accent/20">
+                     Book an Artist
+                   </Button>
+                 </Link>
+                 <Link to="/contact" className="w-full md:w-auto">
+                   <Button variant="outline" className="w-full md:w-auto h-14 px-10 text-lg rounded-full border-border hover:bg-muted hover:scale-105 transition-all duration-300">
+                     Work With Us
+                   </Button>
+                 </Link>
+               </motion.div>
+             </div>
+           </div>
+         </div>
+       </section>
+     </div>
+   );
+ }
 
 function ServiceCard({ icon, title, desc, delay }: { icon: any, title: string, desc: string, delay: number }) {
   return (

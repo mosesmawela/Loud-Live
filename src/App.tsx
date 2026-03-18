@@ -16,6 +16,8 @@ import SubmitArtist from "@/pages/SubmitArtist";
 import SubmitRelease from "@/pages/SubmitRelease";
 import BookArtist from "@/pages/BookArtist";
 import Login from "@/pages/Login";
+import Blog from "@/app/(blog)/page";
+import Events from "@/app/(events)/page";
 
 // Admin Pages
 import AdminOverview from "@/pages/admin/Overview";
@@ -44,6 +46,8 @@ export default function App() {
             <Route path="/submit" element={<SubmitArtist />} />
             <Route path="/submit-release" element={<SubmitRelease />} />
             <Route path="/book" element={<BookArtist />} />
+           <Route path="/blog" element={<Blog />} />
+           <Route path="/events" element={<Events />} />
           </Route>
 
           {/* Auth */}

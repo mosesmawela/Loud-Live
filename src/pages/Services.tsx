@@ -83,15 +83,28 @@ export default function Services() {
                 ))}
               </ul>
 
-              <Link to="/contact">
-                <Button variant="outline" className="w-full rounded-full border-border hover:bg-muted transition-all">
-                  Apply For This Service
-                </Button>
-              </Link>
-            </motion.div>
-          ))}
+               <Link to="/contact">
+                 <Button variant="outline" className="w-full rounded-full border-border hover:bg-muted transition-all">
+                   Apply For This Service
+                 </Button>
+               </Link>
+             </motion.div>
+           ))}
+         </div>
         </div>
+        
+        {/* Coming Soon Notice */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="text-center mt-16 px-6"
+        >
+          <p className="text-muted-foreground text-sm">
+            <span className="bg-accent/20 text-accent px-3 py-1 rounded-full text-xs">NEW</span> 
+            Stay tuned for upcoming services including sync licensing, publishing administration, and more artist development tools.
+          </p>
+        </motion.div>
       </div>
-    </div>
-  );
-}
+    );
+  }

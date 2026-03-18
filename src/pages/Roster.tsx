@@ -24,18 +24,31 @@ export default function Roster() {
           </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-        >
-          <Link to="/">
-            <Button variant="outline" className="rounded-full px-8 h-14 text-lg border-border hover:bg-muted transition-all">
-              <ArrowLeft className="mr-2 w-5 h-5" /> Back to Home
-            </Button>
-          </Link>
-        </motion.div>
-      </div>
-    </div>
-  );
-}
+         <motion.div
+           initial={{ opacity: 0 }}
+           animate={{ opacity: 1 }}
+           transition={{ delay: 0.4 }}
+         >
+           <Link to="/">
+             <Button variant="outline" className="rounded-full px-8 h-14 text-lg border-border hover:bg-muted transition-all">
+               <ArrowLeft className="mr-2 w-5 h-5" /> Back to Home
+             </Button>
+           </Link>
+         </motion.div>
+         
+         {/* Coming Soon Notice */}
+         <motion.div
+           initial={{ opacity: 0, y: 20 }}
+           animate={{ opacity: 1, y: 0 }}
+           transition={{ delay: 0.8 }}
+           className="text-center mt-12 px-6"
+         >
+           <p className="text-muted-foreground text-sm">
+             <span className="bg-accent/20 text-accent px-3 py-1 rounded-full text-xs">COMING SOON</span> 
+             Check back regularly for updates on our artist roster and featured talent.
+           </p>
+         </motion.div>
+       </div>
+     </div>
+   );
+ }

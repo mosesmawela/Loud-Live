@@ -4,13 +4,21 @@ import { RetroWindow } from "@/components/ui/retro-window";
 import { Users, Music, Calendar, TrendingUp, DollarSign } from "lucide-react";
 
 export default function AdminPipeline() {
-  const [artists, setArtists] = useState([]);
+  const [artists, setArtists] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch("/api/admin/artists")
-      .then(res => res.json())
-      .then(data => setArtists(data))
-      .catch(err => console.error("Failed to fetch pipeline", err));
+    // Simulate API call
+    setTimeout(() => {
+      setArtists([
+        { id: 1, name: "Neon Dreams", genre: "Synthwave", location: "Johannesburg", commercial_score: 8.5, stage: "New Submission" },
+        { id: 2, name: "Echo Valley", genre: "Indie Rock", location: "Cape Town", commercial_score: 6.2, stage: "Under Review" },
+        { id: 3, name: "Luna Flow", genre: "Hip Hop", location: "Durban", commercial_score: 9.1, stage: "Shortlisted" },
+        { id: 4, name: "The Midnight", genre: "Electronic", location: "Pretoria", commercial_score: 4.5, stage: "Strategy Meeting" },
+        { id: 5, name: "Solar Flare", genre: "Pop", location: "Johannesburg", commercial_score: 7.8, stage: "Offer Stage" },
+        { id: 6, name: "Cosmic Wave", genre: "R&B", location: "Cape Town", commercial_score: 8.9, stage: "Signed" },
+        { id: 7, name: "Urban Echo", genre: "Hip Hop", location: "Johannesburg", commercial_score: 7.2, stage: "New Submission" },
+      ]);
+    }, 1000);
   }, []);
 
   const stages = [
@@ -52,7 +60,7 @@ export default function AdminPipeline() {
 function ArtistCard({ artist }: any) {
   return (
     <motion.div 
-      layoutId={artist.id}
+      layoutId={artist.id?.toString()}
       className="bg-white border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] hover:shadow-[4px_4px_0px_0px_#CCFF00] transition-all cursor-grab active:cursor-grabbing"
     >
       <div className="flex justify-between items-start mb-2">

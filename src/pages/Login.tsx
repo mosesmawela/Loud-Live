@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RetroWindow } from "@/components/ui/retro-window";
 import { Lock, Terminal } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -19,20 +20,16 @@ export default function Login() {
     setError("");
 
     try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data.user));
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      if (email === "admin@loudlive.co.za" && password === "admin") {
+        localStorage.setItem("token", "mock-token");
+        localStorage.setItem("user", JSON.stringify({ name: "Admin User", role: "Super Admin" }));
+        toast.success("Login successful");
         navigate("/admin");
       } else {
-        setError(data.error || "Login failed");
+        setError("Invalid credentials. Try admin@loudlive.co.za / admin");
       }
     } catch (err) {
       setError("System error. Check connection.");

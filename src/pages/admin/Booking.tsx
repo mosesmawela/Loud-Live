@@ -4,13 +4,19 @@ import { RetroWindow } from "@/components/ui/retro-window";
 import { Users, Music, Calendar, TrendingUp, DollarSign } from "lucide-react";
 
 export default function AdminBooking() {
-  const [promoters, setPromoters] = useState([]);
+  const [promoters, setPromoters] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch("/api/promoters")
-      .then(res => res.json())
-      .then(data => setPromoters(data))
-      .catch(err => console.error("Failed to fetch promoters", err));
+    // Simulate API call
+    setTimeout(() => {
+      setPromoters([
+        { id: 1, name: "John Smith", company: "Live Nation SA", region: "Gauteng", priority: "High" },
+        { id: 2, name: "Sarah Jones", company: "Cape Town Events", region: "Western Cape", priority: "Standard" },
+        { id: 3, name: "Mike Johnson", company: "Durban Vibes", region: "KZN", priority: "Emergency" },
+        { id: 4, name: "Emily Davis", company: "Global Touring", region: "International", priority: "High" },
+        { id: 5, name: "David Wilson", company: "Pretoria Nights", region: "Gauteng", priority: "Standard" },
+      ]);
+    }, 1000);
   }, []);
 
   return (

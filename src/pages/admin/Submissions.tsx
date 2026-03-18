@@ -4,13 +4,19 @@ import { RetroWindow } from "@/components/ui/retro-window";
 import { Users, Music, Calendar, TrendingUp, DollarSign } from "lucide-react";
 
 export default function AdminSubmissions() {
-  const [submissions, setSubmissions] = useState([]);
+  const [submissions, setSubmissions] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch("/api/admin/submissions")
-      .then(res => res.json())
-      .then(data => setSubmissions(data))
-      .catch(err => console.error("Failed to fetch submissions", err));
+    // Simulate API call
+    setTimeout(() => {
+      setSubmissions([
+        { id: 1, artist_name: "Neon Dreams", genre: "Synthwave", location: "Johannesburg", ai_score: 8.5, status: "pending" },
+        { id: 2, artist_name: "Echo Valley", genre: "Indie Rock", location: "Cape Town", ai_score: 6.2, status: "reviewed" },
+        { id: 3, artist_name: "Luna Flow", genre: "Hip Hop", location: "Durban", ai_score: 9.1, status: "accepted" },
+        { id: 4, artist_name: "The Midnight", genre: "Electronic", location: "Pretoria", ai_score: 4.5, status: "rejected" },
+        { id: 5, artist_name: "Solar Flare", genre: "Pop", location: "Johannesburg", ai_score: 7.8, status: "pending" },
+      ]);
+    }, 1000);
   }, []);
 
   return (

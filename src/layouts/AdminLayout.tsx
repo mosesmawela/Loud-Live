@@ -24,11 +24,7 @@ export default function AdminLayout() {
     { name: "Overview", path: "/admin", icon: LayoutDashboard },
     { name: "Pipeline", path: "/admin/pipeline", icon: Users },
     { name: "Submissions", path: "/admin/submissions", icon: FileText },
-    { name: "Releases", path: "/admin/releases", icon: Music },
     { name: "Booking Agent", path: "/admin/booking", icon: Calendar },
-    { name: "Promoters", path: "/admin/promoters", icon: Briefcase },
-    { name: "Revenue", path: "/admin/revenue", icon: DollarSign },
-    { name: "Settings", path: "/admin/settings", icon: Settings },
   ];
 
   const handleLogout = () => {
@@ -107,10 +103,7 @@ export default function AdminLayout() {
             <Menu size={20} />
           </button>
           <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-2 px-3 py-1 bg-zinc-100 rounded-full border border-zinc-200">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-              <span className="text-xs font-medium text-zinc-600">System Online</span>
-            </div>
+            {/* Removed System Online badge */}
           </div>
         </header>
 

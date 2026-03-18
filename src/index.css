@@ -1,20 +1,18 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
   
-  --color-charcoal: #111111;
-  --color-cream: #F4EFE7;
-  --color-pistachio: #A9D8B8;
-  --color-mango: #FFB86B;
-  --color-lilac: #C8B6FF;
-  --color-powder: #8EC5FC;
-  --color-coral: #FF6B6B;
-  --color-burgundy: #3A0F1B;
+  --color-charcoal: #191D23;
+  --color-teal-dark: #57707A;
+  --color-teal-light: #7B919C;
+  --color-grey-purple: #989DAA;
+  --color-mauve: #C5BAC4;
+  --color-offwhite: #DEDCDC;
 
   --color-border: var(--border);
   --color-input: var(--input);
@@ -39,67 +37,67 @@
 
 @layer base {
   :root {
-    /* Light Mode (Default) - Based on Soft Cream Foundation */
-    --background: #F4EFE7;
-    --foreground: #111111;
+    /* Light Mode - Based on new palette */
+    --background: #DEDCDC;
+    --foreground: #191D23;
     
-    --card: #F4EFE7;
-    --card-foreground: #111111;
+    --card: #FFFFFF;
+    --card-foreground: #191D23;
     
-    --popover: #F4EFE7;
-    --popover-foreground: #111111;
+    --popover: #FFFFFF;
+    --popover-foreground: #191D23;
     
-    --primary: #111111;
-    --primary-foreground: #F4EFE7;
+    --primary: #191D23;
+    --primary-foreground: #DEDCDC;
     
-    --secondary: #A9D8B8; /* Pistachio */
-    --secondary-foreground: #111111;
+    --secondary: #57707A;
+    --secondary-foreground: #DEDCDC;
     
-    --muted: #E5E0D8;
-    --muted-foreground: #3A0F1B;
+    --muted: #989DAA;
+    --muted-foreground: #191D23;
     
-    --accent: #FFB86B; /* Mango */
-    --accent-foreground: #111111;
+    --accent: #C5BAC4;
+    --accent-foreground: #191D23;
     
-    --destructive: #FF6B6B;
-    --destructive-foreground: #F4EFE7;
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
     
-    --border: #111111;
-    --input: #111111;
-    --ring: #111111;
+    --border: #989DAA;
+    --input: #989DAA;
+    --ring: #191D23;
     
-    --radius: 0px;
+    --radius: 9999px; /* Pill shapes by default */
   }
  
   .dark {
-    /* Dark Mode - Based on Charcoal Black Foundation */
-    --background: #111111;
-    --foreground: #F4EFE7;
+    /* Dark Mode - Based on new palette */
+    --background: #191D23;
+    --foreground: #DEDCDC;
     
-    --card: #111111;
-    --card-foreground: #F4EFE7;
+    --card: #2A303A; /* Slightly lighter than background */
+    --card-foreground: #DEDCDC;
     
-    --popover: #111111;
-    --popover-foreground: #F4EFE7;
+    --popover: #2A303A;
+    --popover-foreground: #DEDCDC;
     
-    --primary: #F4EFE7;
-    --primary-foreground: #111111;
+    --primary: #DEDCDC;
+    --primary-foreground: #191D23;
     
-    --secondary: #3A0F1B; /* Burgundy */
-    --secondary-foreground: #F4EFE7;
+    --secondary: #7B919C;
+    --secondary-foreground: #191D23;
     
-    --muted: #1A1A1A;
-    --muted-foreground: #A9D8B8;
+    --muted: #57707A;
+    --muted-foreground: #DEDCDC;
     
-    --accent: #CCFF00; /* Keeping the original neon accent for dark mode specific vibes or mapping to Pistachio */
-    --accent-foreground: #111111;
+    --accent: #C5BAC4;
+    --accent-foreground: #191D23;
     
-    --destructive: #FF6B6B;
-    --destructive-foreground: #F4EFE7;
+    --destructive: #EF4444;
+    --destructive-foreground: #DEDCDC;
     
-    --border: #333333;
-    --input: #333333;
-    --ring: #F4EFE7;
+    --border: #57707A;
+    --input: #57707A;
+    --ring: #DEDCDC;
   }
 
   * {
@@ -108,110 +106,113 @@
   
   body {
     @apply bg-background text-foreground font-sans antialiased transition-colors duration-300;
+    /* Subtle noise texture for the minimalist feel */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold tracking-tight uppercase;
+    @apply font-sans font-medium tracking-tight;
   }
 }
 
 @layer utilities {
   .retro-grid {
-    background-size: 40px 40px;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    /* Removed heavy grid, keeping it clean */
   }
 
   .dark .retro-grid {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  }
-
-  /* Light mode grid override if needed */
-  :root:not(.dark) .retro-grid {
-    background-image:
-      linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    /* Removed heavy grid, keeping it clean */
   }
 
   .retro-window {
-    @apply border-2 border-foreground bg-background shadow-[4px_4px_0px_0px_var(--color-foreground)];
+    @apply bg-card rounded-3xl border border-border shadow-sm overflow-hidden;
   }
 
   .retro-window-header {
-    @apply border-b-2 border-foreground bg-foreground text-background p-2 flex justify-between items-center font-mono text-xs uppercase tracking-wider;
+    @apply border-b border-border bg-muted/50 text-muted-foreground p-4 flex justify-between items-center font-sans text-sm font-medium;
   }
 
   .retro-button {
-    @apply border-2 border-foreground bg-background px-4 py-2 font-bold uppercase shadow-[4px_4px_0px_0px_var(--color-foreground)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all hover:bg-accent hover:text-accent-foreground;
+    @apply rounded-full bg-primary text-primary-foreground px-6 py-3 font-medium transition-all hover:scale-105 hover:shadow-md active:scale-95;
   }
 
   .retro-input {
-    @apply border-2 border-foreground bg-background p-2 shadow-[2px_2px_0px_0px_var(--color-foreground)] focus:outline-none focus:ring-2 focus:ring-accent;
+    @apply rounded-2xl border border-border bg-background p-4 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all;
   }
 
   .neo-border {
-    @apply border-2 border-border;
+    @apply border border-border rounded-3xl;
   }
   
   .neo-shadow {
-    @apply shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)];
+    @apply shadow-sm;
   }
   
   .dark .neo-shadow {
-    @apply shadow-[4px_4px_0px_0px_rgba(255,255,255,0.1)];
+    @apply shadow-sm;
   }
 
   .neo-shadow-accent {
-    @apply shadow-[4px_4px_0px_0px_var(--color-pistachio)];
+    @apply shadow-md shadow-accent/20;
   }
 
   .neo-box {
-    @apply bg-card border-2 border-border p-6;
+    @apply bg-card border border-border rounded-3xl p-8;
   }
 
   .scanlines {
-    background: linear-gradient(
-      to bottom,
-      rgba(255,255,255,0),
-      rgba(255,255,255,0) 50%,
-      rgba(0,0,0,0.05) 50%,
-      rgba(0,0,0,0.05)
-    );
-    background-size: 100% 4px;
-    pointer-events: none;
+    display: none; /* Removed for clean look */
   }
   
   .dark .scanlines {
-    background: linear-gradient(
-      to bottom,
-      rgba(255,255,255,0),
-      rgba(255,255,255,0) 50%,
-      rgba(0,0,0,0.2) 50%,
-      rgba(0,0,0,0.2)
-    );
+    display: none;
   }
 
   .glitch-hover:hover {
-    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+    /* Removed glitch for clean look */
   }
   
   .text-stroke-white {
-    -webkit-text-stroke: 2px white;
+    /* Removed for clean look */
   }
   
   .text-stroke-black {
-    -webkit-text-stroke: 2px black;
+    /* Removed for clean look */
+  }
+  
+  .pill-purple {
+    @apply bg-secondary text-secondary-foreground rounded-full px-6 py-2 inline-flex items-center justify-center;
+  }
+  
+  .pill-yellow {
+    @apply bg-accent text-accent-foreground rounded-full px-6 py-2 inline-flex items-center justify-center;
   }
 }
 
-@keyframes glitch {
-  0% { transform: translate(0) }
-  20% { transform: translate(-2px, 2px) }
-  40% { transform: translate(-2px, -2px) }
-  60% { transform: translate(2px, 2px) }
-  80% { transform: translate(2px, -2px) }
-  100% { transform: translate(0) }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--gap))); }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) linear infinite;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam var(--duration) infinite linear;
 }

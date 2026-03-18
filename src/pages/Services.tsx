@@ -6,37 +6,37 @@ import { ArrowRight, Music, Users, TrendingUp, Globe, Mic, Radio, Video, Calenda
 export default function Services() {
   const services = [
     {
-      icon: <Music className="w-12 h-12" />,
+      icon: <Music className="w-8 h-8" />,
       title: "Music Distribution",
       desc: "Global reach across Spotify, Apple Music, and 150+ digital stores. We handle metadata, ISRC codes, and royalty collection.",
       features: ["Unlimited Releases", "Daily Trends", "Split Pay", "YouTube Content ID"]
     },
     {
-      icon: <Users className="w-12 h-12" />,
+      icon: <Users className="w-8 h-8" />,
       title: "Branding & Talent Management",
       desc: "Strategic career planning and brand development. We turn artists into businesses.",
       features: ["Brand Identity", "Career Roadmap", "Contract Negotiation", "Team Building"]
     },
     {
-      icon: <TrendingUp className="w-12 h-12" />,
+      icon: <TrendingUp className="w-8 h-8" />,
       title: "Digital Promotions & PR",
       desc: "Campaign execution that cuts through the noise. Get featured on blogs, playlists, and social media.",
       features: ["Press Releases", "Blog Placements", "Social Media Ads", "Influencer Seeding"]
     },
     {
-      icon: <Radio className="w-12 h-12" />,
+      icon: <Radio className="w-8 h-8" />,
       title: "Radio & TV Servicing",
       desc: "Direct plugging to national and community radio stations across South Africa and beyond.",
       features: ["Radio Airplay", "TV Interviews", "Music Video Submission", "Chart Tracking"]
     },
     {
-      icon: <Video className="w-12 h-12" />,
+      icon: <Video className="w-8 h-8" />,
       title: "Content Production",
       desc: "High-quality visual content to support your music releases.",
       features: ["Music Videos", "Lyric Videos", "Social Content", "Photoshoots"]
     },
     {
-      icon: <Calendar className="w-12 h-12" />,
+      icon: <Calendar className="w-8 h-8" />,
       title: "Tour Management",
       desc: "Logistics and booking for local and international tours.",
       features: ["Booking Agent", "Logistics", "Tech Riders", "Merchandise"]
@@ -44,17 +44,17 @@ export default function Services() {
   ];
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#CCFF00] selection:text-black pt-20">
+    <div className="min-h-screen bg-transparent text-foreground font-sans selection:bg-accent selection:text-accent-foreground pt-20">
       <div className="max-w-7xl mx-auto px-6 py-20">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-20"
         >
-          <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6">
-            Our <span className="text-[#CCFF00]">Services</span>
+          <h1 className="text-5xl md:text-7xl font-medium tracking-tight mb-6 text-foreground">
+            Our <span className="text-muted-foreground">Services</span>
           </h1>
-          <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Comprehensive solutions designed to accelerate your music career.
           </p>
         </motion.div>
@@ -66,23 +66,25 @@ export default function Services() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="bg-zinc-900/50 border border-white/10 p-8 hover:bg-zinc-900 hover:border-[#CCFF00] transition-all group"
+              className="bg-card rounded-3xl border border-border p-8 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group flex flex-col"
             >
-              <div className="mb-6 text-[#CCFF00] group-hover:scale-110 transition-transform duration-300">{service.icon}</div>
-              <h3 className="text-2xl font-black uppercase mb-4 group-hover:text-[#CCFF00] transition-colors">{service.title}</h3>
-              <p className="text-zinc-400 mb-6 leading-relaxed">{service.desc}</p>
+              <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center text-foreground mb-8 group-hover:scale-110 group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                {service.icon}
+              </div>
+              <h3 className="text-2xl font-medium mb-4 group-hover:text-secondary transition-colors">{service.title}</h3>
+              <p className="text-muted-foreground mb-8 leading-relaxed flex-1">{service.desc}</p>
               
-              <ul className="space-y-2 mb-8">
+              <ul className="space-y-3 mb-8">
                 {service.features.map((feature, i) => (
-                  <li key={i} className="flex items-center text-sm text-zinc-300">
-                    <span className="w-1.5 h-1.5 bg-[#CCFF00] rounded-full mr-2" />
+                  <li key={i} className="flex items-center text-sm text-muted-foreground">
+                    <span className="w-1.5 h-1.5 bg-accent rounded-full mr-3" />
                     {feature}
                   </li>
                 ))}
               </ul>
 
               <Link to="/contact">
-                <Button variant="outline" className="w-full border-white/20 hover:border-[#CCFF00] hover:text-[#CCFF00]">
+                <Button variant="outline" className="w-full rounded-full border-border hover:bg-muted transition-all">
                   Apply For This Service
                 </Button>
               </Link>

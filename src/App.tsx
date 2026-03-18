@@ -3,6 +3,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ModeToggle } from "@/components/mode-toggle";
 import PublicLayout from "@/layouts/PublicLayout";
 import AdminLayout from "@/layouts/AdminLayout";
+import { AnimatedBackground } from "@/components/ui/animated-background";
+import { Toaster } from "sonner";
 
 // Public Pages
 import Home from "@/pages/Home";
@@ -28,6 +30,8 @@ import ArtistPortal from "@/pages/ArtistPortal";
 export default function App() {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="loud-live-theme">
+      <AnimatedBackground />
+      <Toaster position="top-center" richColors />
       <Router>
         <Routes>
           {/* Public Routes wrapped in Layout */}

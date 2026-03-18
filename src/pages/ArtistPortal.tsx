@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChevronRight, Upload, Music, Mic2, Globe, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 
 export default function ArtistPortal() {
   const [step, setStep] = useState(1);
@@ -69,17 +70,19 @@ export default function ArtistPortal() {
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/submissions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-      const data = await res.json();
-      setResult(data);
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      const mockData = {
+        feedback: "Profile analyzed. Strong potential identified in your genre. Our A&R team will review your submission and contact you if there's a fit."
+      };
+      
+      setResult(mockData);
       setStep(5); // Success step
+      toast.success("Submission successful!");
     } catch (err) {
       console.error(err);
-      alert("Submission failed. Please try again.");
+      toast.error("Submission failed. Please try again.");
     } finally {
       setLoading(false);
     }

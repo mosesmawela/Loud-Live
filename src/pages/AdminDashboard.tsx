@@ -97,64 +97,64 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex font-sans overflow-hidden relative transition-colors duration-300">
-      {/* Grid Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] z-0 pointer-events-none opacity-20" />
+      {/* Subtle Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-muted/20 via-background to-background z-0 pointer-events-none" />
 
       {/* Sidebar */}
-      <div className="w-72 border-r-2 border-border p-6 flex flex-col hidden md:flex bg-card z-10">
+      <div className="w-72 border-r border-border p-6 flex flex-col hidden md:flex bg-card/50 backdrop-blur-xl z-10">
         <div className="mb-12">
           <Link to="/" className="block group">
             <img 
               src="https://ik.imagekit.io/mosesmawela/Loud%20Live/LOUD%20LIVE.webp" 
               alt="LOUD LIVE" 
-              className="h-12 w-auto group-hover:opacity-80 transition-opacity dark:invert transition-all duration-300"
+              className="h-10 w-auto group-hover:opacity-80 transition-opacity dark:invert transition-all duration-300"
             />
           </Link>
-          <p className="text-xs text-muted-foreground font-mono uppercase tracking-widest mt-4">/// Internal OS v1.0</p>
+          <p className="text-xs text-muted-foreground font-medium tracking-wider mt-4">Internal OS v2.0</p>
         </div>
 
-        <nav className="space-y-4 flex-1">
+        <nav className="space-y-2 flex-1">
           <NavItem 
-            icon={<LayoutDashboard />} 
+            icon={<LayoutDashboard size={18} />} 
             label="Overview" 
             active={view === "overview"} 
             onClick={() => setView("overview")}
           />
           <NavItem 
-            icon={<Activity />} 
+            icon={<Activity size={18} />} 
             label="Discovery Mode" 
             active={view === "discovery"} 
             onClick={() => setView("discovery")}
           />
           <NavItem 
-            icon={<TrendingUp />} 
+            icon={<TrendingUp size={18} />} 
             label="Pipeline Board" 
             active={view === "pipeline"} 
             onClick={() => setView("pipeline")}
           />
           <NavItem 
-            icon={<Sparkles />} 
+            icon={<Sparkles size={18} />} 
             label="Campaign AI" 
             active={view === "campaigns"} 
             onClick={() => setView("campaigns")}
           />
           <NavItem 
-            icon={<Users />} 
+            icon={<Users size={18} />} 
             label="AI Booking Agent" 
             active={view === "booking"} 
             onClick={() => setView("booking")}
           />
-          <NavItem icon={<Users />} label="Artists Database" />
+          <NavItem icon={<Users size={18} />} label="Artists Database" />
         </nav>
 
-        <div className="mt-auto pt-6 border-t-2 border-border">
+        <div className="mt-auto pt-6 border-t border-border">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 bg-accent border-2 border-foreground flex items-center justify-center text-accent-foreground font-bold">
+            <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-foreground font-medium">
               AD
             </div>
             <div>
-              <p className="text-sm font-bold uppercase">Admin User</p>
-              <p className="text-xs text-muted-foreground font-mono">HEAD OF A&R</p>
+              <p className="text-sm font-medium">Admin User</p>
+              <p className="text-xs text-muted-foreground">Head of A&R</p>
             </div>
           </div>
         </div>
@@ -164,71 +164,72 @@ export default function AdminDashboard() {
       <div className="flex-1 p-8 overflow-y-auto relative z-10">
         
         {/* Header */}
-        <div className="flex justify-between items-end mb-12 border-b-2 border-border pb-6">
+        <div className="flex justify-between items-end mb-12 border-b border-border pb-6">
           <div>
-            <h2 className="text-4xl font-black uppercase tracking-tight">
+            <h2 className="text-3xl font-medium tracking-tight">
               {view === "overview" ? "Dashboard Overview" : 
                view === "discovery" ? "Discovery Mode" :
                view === "pipeline" ? "Artist Pipeline" :
                view === "booking" ? "Booking Agent" :
                "Campaign Generator"}
             </h2>
-            <p className="text-muted-foreground font-mono text-sm mt-2">/// {
-              view === "overview" ? "SYSTEM METRICS & ROSTER" : 
-              view === "discovery" ? "AI-POWERED A&R SCANNING" :
-              view === "pipeline" ? "WORKFLOW MANAGEMENT" :
-              view === "booking" ? "AUTOMATED OUTREACH" :
-              "STRATEGY ENGINE"
+            <p className="text-muted-foreground text-sm mt-2">{
+              view === "overview" ? "System Metrics & Roster" : 
+              view === "discovery" ? "AI-Powered A&R Scanning" :
+              view === "pipeline" ? "Workflow Management" :
+              view === "booking" ? "Automated Outreach" :
+              "Strategy Engine"
             }</p>
           </div>
           <div className="flex gap-4">
-            <Button variant="outline" className="border-border text-muted-foreground hover:text-foreground hover:bg-card">
-              <Search className="w-4 h-4 mr-2" /> SEARCH
+            <Button variant="outline" className="rounded-full border-border text-muted-foreground hover:text-foreground hover:bg-muted">
+              <Search className="w-4 h-4 mr-2" /> Search
             </Button>
-            <Button className="bg-accent text-accent-foreground hover:bg-transparent hover:text-accent border-2 border-transparent hover:border-accent font-bold shadow-[4px_4px_0px_0px_var(--color-foreground)] hover:shadow-none">
-              + NEW ENTRY
+            <Button className="rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all">
+              <Plus className="w-4 h-4 mr-2" /> New Entry
             </Button>
           </div>
         </div>
 
         {view === "overview" && (
           <motion.div 
-            initial={{ opacity: 0 }} 
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }} 
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
             className="space-y-12"
           >
             {/* Stats Grid */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {stats.map((stat, i) => (
-                <div key={i} className={`bg-card border-2 border-border p-6 shadow-[4px_4px_0px_0px_var(--color-foreground)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all ${stat.highlight ? 'border-accent shadow-[4px_4px_0px_0px_var(--color-accent)]' : ''}`}>
+                <div key={i} className={cn("bg-card border border-border p-6 rounded-3xl transition-all hover:shadow-md", stat.highlight && "border-foreground bg-foreground text-background")}>
                   <div className="flex justify-between items-start mb-4">
-                    <div className={`p-2 border-2 ${stat.highlight ? 'bg-accent text-accent-foreground border-accent-foreground' : 'bg-background border-border text-muted-foreground'}`}>
+                    <div className={cn("p-2 rounded-xl", stat.highlight ? "bg-background/20 text-background" : "bg-muted text-muted-foreground")}>
                       <stat.icon className="h-5 w-5" />
                     </div>
-                    <span className={`text-xs font-mono font-bold ${stat.change.includes('+') ? 'text-green-500' : 'text-muted-foreground'}`}>
+                    <span className={cn("text-xs font-medium px-2.5 py-1 rounded-full", stat.highlight ? "bg-background/20 text-background" : stat.change.includes('+') ? "bg-emerald-500/10 text-emerald-500" : "bg-muted text-muted-foreground")}>
                       {stat.change}
                     </span>
                   </div>
-                  <div className="text-3xl font-black mb-1">{stat.value}</div>
-                  <div className="text-xs font-mono uppercase text-muted-foreground tracking-wider">{stat.label}</div>
+                  <div className="text-3xl font-medium mb-1 tracking-tight">{stat.value}</div>
+                  <div className={cn("text-sm", stat.highlight ? "text-background/80" : "text-muted-foreground")}>{stat.label}</div>
                 </div>
               ))}
             </div>
 
             {/* Filters */}
-            <div className="flex gap-4 overflow-x-auto pb-4 border-b-2 border-border">
+            <div className="flex gap-3 overflow-x-auto pb-4">
               {["All", "HIGH", "Amapiano", "Hip Hop", "Afro House"].map(f => (
                 <button
                   key={f}
                   onClick={() => setFilter(f)}
                   className={cn(
-                    "px-6 py-3 text-sm font-bold transition-all whitespace-nowrap border-2 uppercase tracking-wider",
+                    "px-5 py-2 text-sm font-medium transition-all whitespace-nowrap rounded-full border",
                     filter === f 
-                      ? "bg-accent text-accent-foreground border-accent shadow-[4px_4px_0px_0px_var(--color-foreground)]" 
+                      ? "bg-foreground text-background border-foreground" 
                       : "bg-transparent text-muted-foreground border-border hover:border-foreground hover:text-foreground"
                   )}
                 >
-                  {f === "HIGH" ? "🔥 HIGH POTENTIAL" : f}
+                  {f === "HIGH" ? "🔥 High Potential" : f}
                 </button>
               ))}
             </div>
@@ -236,9 +237,9 @@ export default function AdminDashboard() {
             {/* Artist Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
               {loading ? (
-                <p className="text-muted-foreground font-mono">LOADING DATA...</p>
+                <p className="text-muted-foreground">Loading data...</p>
               ) : filteredArtists.length === 0 ? (
-                <p className="text-muted-foreground col-span-full text-center py-12 font-mono">NO RECORDS FOUND.</p>
+                <p className="text-muted-foreground col-span-full text-center py-12">No records found.</p>
               ) : (
                 filteredArtists.map((artist) => (
                   <ArtistCard 
@@ -255,8 +256,9 @@ export default function AdminDashboard() {
 
         {view === "discovery" && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
             className="h-full"
           >
             <DiscoveryView artists={artists} onUpdateStage={updateStage} />
@@ -265,8 +267,9 @@ export default function AdminDashboard() {
 
         {view === "campaigns" && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
             className="h-full"
           >
             <CampaignGenerator />
@@ -275,8 +278,9 @@ export default function AdminDashboard() {
 
         {view === "booking" && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
             className="h-full"
           >
             <BookingAgentView artists={artists} />
@@ -285,59 +289,63 @@ export default function AdminDashboard() {
 
         {view === "pipeline" && (
           <motion.div 
-            initial={{ opacity: 0 }} 
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }} 
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
             className="h-[calc(100vh-16rem)] overflow-x-auto pb-4"
           >
-            <div className="flex gap-8 min-w-max h-full">
+            <div className="flex gap-6 min-w-max h-full">
               {PIPELINE_STAGES.map((stage) => {
                 const stageArtists = artists.filter(a => a.stage === stage);
                 return (
-                  <div key={stage} className="w-80 flex flex-col h-full border-2 border-border bg-card/50">
-                    <div className="flex items-center justify-between p-4 border-b-2 border-border bg-background">
-                      <h3 className="font-black text-sm uppercase tracking-wider text-foreground">{stage}</h3>
-                      <span className="bg-accent text-accent-foreground text-xs font-bold px-2 py-1 border border-foreground">{stageArtists.length}</span>
+                  <div key={stage} className="w-80 flex flex-col h-full bg-card/30 rounded-3xl border border-border overflow-hidden">
+                    <div className="flex items-center justify-between p-5 border-b border-border bg-card/50 backdrop-blur-sm">
+                      <h3 className="font-medium text-sm text-foreground">{stage}</h3>
+                      <span className="bg-muted text-muted-foreground text-xs font-medium px-2.5 py-1 rounded-full">{stageArtists.length}</span>
                     </div>
                     <div className="p-4 flex-1 overflow-y-auto space-y-4">
                       {stageArtists.map(artist => (
                         <div 
                           key={artist.id} 
                           onClick={() => setSelectedArtist(artist)}
-                          className="bg-card border-2 border-border p-4 shadow-[4px_4px_0px_0px_var(--color-foreground)] hover:border-accent transition-colors group cursor-pointer"
+                          className="bg-card border border-border p-5 rounded-2xl hover:border-foreground/20 hover:shadow-md transition-all group cursor-pointer"
                         >
-                          <div className="flex justify-between items-start mb-3">
-                            <h4 className="font-bold text-foreground uppercase">{artist.name}</h4>
-                            {artist.overall_fit === 'HIGH' && <span className="text-[10px] bg-accent text-accent-foreground px-1 py-0.5 font-bold border border-foreground">🔥</span>}
+                          <div className="flex justify-between items-start mb-2">
+                            <h4 className="font-medium text-foreground">{artist.name}</h4>
+                            {artist.overall_fit === 'HIGH' && <span className="text-[10px] bg-emerald-500/10 text-emerald-500 px-2 py-1 rounded-full font-medium">🔥</span>}
                           </div>
-                          <p className="text-xs text-muted-foreground mb-4 font-mono uppercase">{artist.genre}</p>
+                          <p className="text-xs text-muted-foreground mb-4">{artist.genre}</p>
                           
-                          <div className="flex justify-between items-center pt-3 border-t-2 border-border">
-                            <div className="flex gap-2">
+                          <div className="flex justify-between items-center pt-4 border-t border-border">
+                            <div className="flex gap-1">
                                {/* Move Buttons */}
                                <button 
-                                 onClick={() => {
+                                 onClick={(e) => {
+                                   e.stopPropagation();
                                    const currentIndex = PIPELINE_STAGES.indexOf(stage);
                                    if (currentIndex > 0) updateStage(artist.id, PIPELINE_STAGES[currentIndex - 1]);
                                  }}
                                  disabled={PIPELINE_STAGES.indexOf(stage) === 0}
-                                 className="p-1 hover:bg-background border border-border disabled:opacity-30 text-foreground"
+                                 className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
                                >
-                                 <ArrowRight className="w-3 h-3 rotate-180" />
+                                 <ArrowRight className="w-3.5 h-3.5 rotate-180" />
                                </button>
                                <button 
-                                 onClick={() => {
+                                 onClick={(e) => {
+                                   e.stopPropagation();
                                    const currentIndex = PIPELINE_STAGES.indexOf(stage);
                                    if (currentIndex < PIPELINE_STAGES.length - 1) updateStage(artist.id, PIPELINE_STAGES[currentIndex + 1]);
                                  }}
                                  disabled={PIPELINE_STAGES.indexOf(stage) === PIPELINE_STAGES.length - 1}
-                                 className="p-1 hover:bg-background border border-border disabled:opacity-30 text-foreground"
+                                 className="p-1.5 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground disabled:opacity-30 transition-colors"
                                >
-                                 <ArrowRight className="w-3 h-3" />
+                                 <ArrowRight className="w-3.5 h-3.5" />
                                </button>
                             </div>
-                            <span className="text-xs font-mono text-accent">
+                            <div className="flex items-center gap-1 text-xs font-medium text-emerald-500">
+                              <Star className="w-3 h-3 fill-current" />
                               {artist.commercial_potential ? artist.commercial_potential.toFixed(1) : '-'}
-                            </span>
+                            </div>
                           </div>
                         </div>
                       ))}
@@ -358,10 +366,10 @@ function NavItem({ icon, label, active = false, onClick }: { icon: any, label: s
     <button 
       onClick={onClick}
       className={cn(
-        "flex items-center gap-4 w-full px-6 py-4 text-sm font-bold transition-all text-left uppercase tracking-wider border-l-4",
+        "flex items-center gap-3 w-full px-4 py-3 text-sm font-medium transition-all text-left rounded-xl",
         active 
-          ? "bg-accent/10 text-accent border-accent" 
-          : "text-muted-foreground border-transparent hover:text-foreground hover:bg-card hover:border-border"
+          ? "bg-foreground text-background shadow-sm" 
+          : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
       )}
     >
       {icon}
@@ -372,47 +380,47 @@ function NavItem({ icon, label, active = false, onClick }: { icon: any, label: s
 
 function ArtistCard({ artist, onUpdateStage, onClick }: { artist: Artist, onUpdateStage: (id: number, stage: string) => void | Promise<void>, onClick?: () => void }) {
   return (
-    <div onClick={onClick} className="bg-card border-2 border-border hover:border-accent transition-all group cursor-pointer h-full flex flex-col shadow-[4px_4px_0px_0px_var(--color-foreground)] hover:shadow-[4px_4px_0px_0px_var(--color-accent)] hover:-translate-y-1">
-      <div className="h-32 bg-background relative border-b-2 border-border p-6 flex flex-col justify-end">
-        <div className="absolute top-0 right-0 p-2">
+    <div onClick={onClick} className="bg-card border border-border rounded-3xl overflow-hidden hover:border-foreground/20 transition-all group cursor-pointer flex flex-col hover:shadow-lg">
+      <div className="h-32 bg-muted/30 relative border-b border-border p-6 flex flex-col justify-end">
+        <div className="absolute top-4 right-4">
            <span className={cn(
-             "px-2 py-1 text-xs font-bold uppercase border-2",
-             artist.overall_fit === 'HIGH' ? "bg-accent text-accent-foreground border-accent-foreground" : "bg-card text-muted-foreground border-border"
+             "px-3 py-1 text-xs font-medium rounded-full",
+             artist.overall_fit === 'HIGH' ? "bg-emerald-500/10 text-emerald-500" : "bg-background text-muted-foreground border border-border"
            )}>
              {artist.overall_fit} FIT
            </span>
         </div>
-        <h3 className="text-2xl font-black text-foreground uppercase leading-none mb-1">{artist.name}</h3>
-        <p className="text-muted-foreground text-xs font-mono uppercase">{artist.city} // {artist.type}</p>
+        <h3 className="text-2xl font-medium text-foreground tracking-tight mb-1">{artist.name}</h3>
+        <p className="text-muted-foreground text-sm">{artist.city} • {artist.type}</p>
       </div>
       
       <div className="p-6 space-y-6 flex-1 flex flex-col">
-        <div className="flex justify-between items-center text-sm border-b-2 border-border pb-4">
-          <span className="text-muted-foreground font-bold uppercase text-xs">Commercial Score</span>
-          <div className="flex items-center gap-2 text-foreground font-black text-xl">
-            <Star className="w-4 h-4 text-accent fill-current" />
+        <div className="flex justify-between items-center text-sm border-b border-border pb-4">
+          <span className="text-muted-foreground font-medium">Commercial Score</span>
+          <div className="flex items-center gap-1.5 text-foreground font-medium text-lg">
+            <Star className="w-4 h-4 text-emerald-500 fill-current" />
             {artist.commercial_potential || "-"}
           </div>
         </div>
         
         <div className="space-y-3 flex-1">
-          <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">AI Brand Snapshot</p>
+          <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">AI Brand Snapshot</p>
           <div className="flex flex-wrap gap-2">
             {artist.brand_snapshot?.lane && (
-              <span className="bg-background text-foreground px-3 py-1 text-xs border border-border font-mono uppercase">
+              <span className="bg-muted text-foreground px-3 py-1 rounded-full text-xs font-medium">
                 {artist.brand_snapshot.lane}
               </span>
             )}
             {artist.brand_snapshot?.audience && (
-              <span className="bg-background text-foreground px-3 py-1 text-xs border border-border font-mono uppercase">
+              <span className="bg-muted text-foreground px-3 py-1 rounded-full text-xs font-medium">
                 {artist.brand_snapshot.audience}
               </span>
             )}
           </div>
         </div>
 
-        <div className="pt-4 border-t-2 border-border flex justify-between items-center mt-auto">
-          <span className="text-xs text-muted-foreground font-mono uppercase">Stage: <span className="text-accent">{artist.stage}</span></span>
+        <div className="pt-4 border-t border-border flex justify-between items-center mt-auto">
+          <span className="text-sm text-muted-foreground">Stage: <span className="text-foreground font-medium">{artist.stage}</span></span>
           
           {/* Simple Stage Mover for Card View */}
           <div className="flex gap-1">
@@ -420,7 +428,7 @@ function ArtistCard({ artist, onUpdateStage, onClick }: { artist: Artist, onUpda
                <Button 
                  size="sm" 
                  variant="ghost" 
-                 className="h-8 px-3 text-xs hover:bg-accent hover:text-accent-foreground border-2 border-border uppercase font-bold"
+                 className="h-8 px-4 text-xs rounded-full hover:bg-muted hover:text-foreground font-medium"
                  onClick={(e) => {
                    e.stopPropagation();
                    const currentIndex = PIPELINE_STAGES.indexOf(artist.stage);

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { AsyncButton } from "@/components/ui/async-button";
 import { ArrowRight, Music, Upload, User, Play, CheckCircle, Disc, DollarSign, Radio, Calendar, MapPin, Users } from "lucide-react";
+import { toast } from "sonner";
 
 export default function BookArtist() {
   const [loading, setLoading] = useState(false);
@@ -13,11 +14,21 @@ export default function BookArtist() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
+    
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
       setSuccess(true);
-    }, 2000);
+      toast.success("Booking request sent!", {
+        description: "Our agent will get back to you within 24 hours."
+      });
+    } catch (err) {
+      console.error(err);
+      toast.error("System error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (success) {

@@ -1,129 +1,168 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { RetroWindow } from "@/components/ui/retro-window";
 import { ArrowRight, Music, Users, TrendingUp, Globe, Terminal, Folder } from "lucide-react";
-import { RetroTextEffect } from "@/components/ui/retro-text-effect";
+import { BorderBeam } from "@/components/ui/border-beam";
+import Marquee from "@/components/ui/marquee";
+import { TextCarousel } from "@/components/ui/text-carousel";
+import { TextReveal } from "@/components/ui/text-reveal";
+import { LineMaskReveal } from "@/components/ui/line-mask-reveal";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#CCFF00] selection:text-black pb-20">
+    <div className="min-h-screen bg-transparent text-foreground font-sans selection:bg-accent selection:text-accent-foreground pb-20 relative">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex flex-col justify-center items-center text-center px-6 pt-20 overflow-hidden retro-grid">
+      <section className="relative min-h-[90vh] flex flex-col justify-center items-center text-center px-6 pt-20 overflow-hidden">
         
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="w-full max-w-4xl z-10"
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="w-full max-w-5xl z-10"
         >
-          <RetroWindow title="WELCOME.EXE" className="bg-black/80 backdrop-blur-sm border-white shadow-[8px_8px_0px_0px_#CCFF00]">
-            <div className="p-8 md:p-12 space-y-8">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="inline-block bg-[#CCFF00] text-black px-2 py-1 font-mono text-xs font-bold uppercase mb-4 border-2 border-black shadow-[4px_4px_0px_0px_white]"
-              >
-                System Online: v2.0.26
-              </motion.div>
+          <div className="space-y-12 flex flex-col items-center">
+            <motion.img 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              src="https://ik.imagekit.io/mosesmawela/Loud%20Live/LOUD%20LIVE.webp" 
+              alt="LOUD LIVE" 
+              className="h-40 md:h-56 w-auto dark:invert transition-all duration-300 mb-4"
+            />
 
-              <div className="flex justify-center mb-8">
-                <img 
-                  src="https://ik.imagekit.io/mosesmawela/Loud%20Live/LOUD%20LIVE.webp" 
-                  alt="LOUD LIVE" 
-                  className="h-24 md:h-32 w-auto dark:invert transition-all duration-300"
-                />
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight leading-[1.1] text-foreground flex flex-col items-center justify-center gap-2 md:gap-4">
+              <div className="flex flex-wrap justify-center items-center gap-x-3 md:gap-x-6">
+                <TextReveal text="Scaling" delay={0.1} />
+                <span className="bg-secondary text-secondary-foreground shadow-sm px-6 py-1 md:py-2 rounded-full">
+                  <TextCarousel words={["Independent", "Emerging", "Visionary"]} interval={3000} />
+                </span>
               </div>
-
-              <h1 className="text-4xl md:text-6xl lg:text-8xl font-black uppercase tracking-tighter leading-none text-white drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">
-                <RetroTextEffect text="Scaling Independent" delay={500} /> <br/>
-                <span className="text-[#CCFF00] text-stroke-black">
-                  <RetroTextEffect text="Artists" delay={1500} />
-                </span> <br/>
-                <RetroTextEffect text="into Commercial Brands" delay={2500} />
-              </h1>
-              
-              <p className="text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto font-mono border-l-4 border-[#CCFF00] pl-4 text-left bg-zinc-900/50 p-4">
-                <span className="text-[#CCFF00] mr-2">$</span>
-                Loud Live Ent. is the premier artist development and music services company in South Africa. We build careers, not just hype.
-                <span className="animate-pulse inline-block w-2 h-4 bg-[#CCFF00] ml-1 align-middle"></span>
-              </p>
-
-              <div className="flex flex-col md:flex-row gap-4 justify-center items-center pt-8">
-                <Link to="/submit">
-                  <Button variant="retro" size="lg" className="w-full md:w-auto text-lg h-14 px-8 bg-[#CCFF00] text-black border-black hover:bg-white hover:shadow-[4px_4px_0px_0px_black]">
-                    Initialize Artist Submission <ArrowRight className="ml-2 w-5 h-5" />
-                  </Button>
-                </Link>
-                <Link to="/submit-release">
-                  <Button variant="retro" size="lg" className="w-full md:w-auto text-lg h-14 px-8 border-white text-white hover:bg-white hover:text-black">
-                    <Folder className="mr-2 w-5 h-5" /> Submit Release
-                  </Button>
-                </Link>
+              <div className="flex flex-wrap justify-center items-center gap-x-3 md:gap-x-6">
+                <TextReveal text="Artists into" delay={0.3} />
+                <span className="bg-accent text-accent-foreground shadow-sm px-6 py-1 md:py-2 rounded-full">
+                  <TextCarousel words={["Commercial", "Global", "Iconic"]} interval={3000} />
+                </span>
               </div>
-            </div>
-          </RetroWindow>
+              <div className="flex flex-wrap justify-center items-center gap-x-3 md:gap-x-6">
+                <TextReveal text="Brands" delay={0.5} />
+              </div>
+            </h1>
+            
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
+              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-sans leading-relaxed"
+            >
+              Loud Live Ent. is the premier artist development and music services company in South Africa. We build careers, not just hype.
+            </motion.p>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.8, ease: "easeOut" }}
+              className="flex flex-col md:flex-row gap-4 justify-center items-center pt-8"
+            >
+              <Link to="/submit" className="w-full md:w-auto">
+                <Button className="w-full md:w-auto text-lg h-14 px-8 rounded-full bg-foreground text-background hover:bg-foreground/90 hover:scale-105 transition-all duration-300 shadow-lg">
+                  Initialize Artist Submission <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
+              <Link to="/submit-release" className="w-full md:w-auto">
+                <Button variant="outline" className="w-full md:w-auto text-lg h-14 px-8 rounded-full border-border text-foreground hover:bg-muted hover:scale-105 transition-all duration-300">
+                  <Folder className="mr-2 w-5 h-5" /> Submit Release
+                </Button>
+              </Link>
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* Floating Icons / Decor */}
         <motion.div 
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 left-10 hidden lg:block"
+          animate={{ y: [0, -15, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/4 left-10 hidden lg:block hover:scale-110 transition-transform"
         >
-          <div className="w-16 h-16 bg-white border-2 border-black shadow-[4px_4px_0px_0px_#CCFF00] flex items-center justify-center">
-            <Music className="text-black w-8 h-8" />
+          <div className="w-16 h-16 bg-card rounded-full border border-border shadow-sm flex items-center justify-center relative overflow-hidden">
+            <Music className="text-foreground w-6 h-6" />
+            <BorderBeam size={50} duration={5} colorFrom="transparent" colorTo="var(--color-accent)" />
           </div>
         </motion.div>
 
         <motion.div 
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute bottom-1/4 right-10 hidden lg:block"
+          animate={{ y: [0, 15, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute bottom-1/4 right-10 hidden lg:block hover:scale-110 transition-transform"
         >
-          <div className="w-16 h-16 bg-[#CCFF00] border-2 border-black shadow-[4px_4px_0px_0px_white] flex items-center justify-center">
-            <Terminal className="text-black w-8 h-8" />
+          <div className="w-16 h-16 bg-card rounded-full border border-border shadow-sm flex items-center justify-center relative overflow-hidden">
+            <Terminal className="text-foreground w-6 h-6" />
+            <BorderBeam size={50} duration={5} colorFrom="transparent" colorTo="var(--color-secondary)" />
           </div>
         </motion.div>
       </section>
 
-      {/* Services Preview */}
-      <section className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-end mb-12 border-b-4 border-white pb-4">
-            <div>
-              <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-2 flex items-center gap-3">
-                <div className="w-8 h-8 bg-[#CCFF00]"></div>
-                Core_Services.dll
-              </h2>
-              <p className="text-zinc-400 font-mono text-sm">Loading modules...</p>
+      {/* Marquee Section */}
+      <section className="py-12 border-y border-border/50 bg-card/30 backdrop-blur-md overflow-hidden relative">
+        <Marquee pauseOnHover className="[--duration:30s]">
+          {["DISTRIBUTION", "MANAGEMENT", "DIGITAL PR", "TOURING", "BRANDING", "SYNC LICENSING", "PUBLISHING", "A&R"].map((text, i) => (
+            <div key={i} className="flex items-center gap-12 mx-6">
+              <span className="text-3xl font-medium tracking-tight text-muted-foreground hover:text-foreground transition-colors cursor-default">{text}</span>
+              <div className="w-2 h-2 bg-border rounded-full"></div>
             </div>
-            <Link to="/services">
-              <Button variant="retro" className="hidden md:flex text-xs h-8">View All Services</Button>
-            </Link>
+          ))}
+        </Marquee>
+      </section>
+
+      {/* Services Preview */}
+      <section className="py-32 px-6 relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-4">
+                <LineMaskReveal text="Core Services" />
+              </h2>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2, duration: 0.8 }}
+                className="text-muted-foreground text-lg max-w-md"
+              >
+                Comprehensive solutions for independent artists ready to scale.
+              </motion.p>
+            </div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+            >
+              <Link to="/services">
+                <Button variant="outline" className="rounded-full px-6">View All Services</Button>
+              </Link>
+            </motion.div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <ServiceWindow 
+            <ServiceCard 
               icon={<Music className="w-6 h-6" />}
               title="Distribution"
               desc="Global reach across Spotify, Apple Music, and 150+ stores."
               delay={0}
             />
-            <ServiceWindow 
+            <ServiceCard 
               icon={<Users className="w-6 h-6" />}
               title="Management"
               desc="Strategic career planning and brand development."
               delay={0.1}
             />
-            <ServiceWindow 
+            <ServiceCard 
               icon={<TrendingUp className="w-6 h-6" />}
-              title="Digital_PR"
+              title="Digital PR"
               desc="Campaign execution that cuts through the noise."
               delay={0.2}
             />
-            <ServiceWindow 
+            <ServiceCard 
               icon={<Globe className="w-6 h-6" />}
               title="Touring"
               desc="Logistics and booking for local and international tours."
@@ -134,52 +173,79 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6">
-        <RetroWindow title="SYSTEM_ALERT" className="max-w-4xl mx-auto bg-[#CCFF00] border-black shadow-[12px_12px_0px_0px_white]">
-          <div className="p-12 text-center space-y-8">
-            <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none text-black">
-              Ready to <br/>Level Up?
-            </h2>
-            <p className="text-xl font-bold font-mono text-black max-w-2xl mx-auto">
-              Join the roster of South Africa's most exciting independent talent.
-            </p>
-            <div className="flex flex-col md:flex-row gap-4 justify-center pt-4">
-              <Link to="/book">
-                <Button variant="retro" size="lg" className="bg-black text-white border-black w-full md:w-auto h-14 px-10 text-lg hover:bg-white hover:text-black hover:shadow-[4px_4px_0px_0px_black]">
-                  Book an Artist
-                </Button>
-              </Link>
-              <Link to="/contact">
-                <Button variant="retro" size="lg" className="bg-transparent border-black text-black w-full md:w-auto h-14 px-10 text-lg hover:bg-black hover:text-[#CCFF00]">
-                  Work With Us
-                </Button>
-              </Link>
+      <section className="py-32 px-6 relative">
+        <div className="max-w-5xl mx-auto">
+          <div className="bg-card rounded-[3rem] border border-border shadow-xl p-12 md:p-20 text-center space-y-10 relative overflow-hidden group">
+            <BorderBeam size={400} duration={12} colorFrom="transparent" colorTo="var(--color-accent)" className="opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            
+            <div className="relative z-10 space-y-8">
+              <h2 className="text-5xl md:text-7xl font-medium tracking-tight leading-tight flex flex-col items-center justify-center">
+                <LineMaskReveal text="Ready to" />
+                <span className="text-muted-foreground"><LineMaskReveal text="Level Up?" delay={0.2} /></span>
+              </h2>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+                className="text-xl text-muted-foreground max-w-2xl mx-auto"
+              >
+                Join the roster of South Africa's most exciting independent talent.
+              </motion.p>
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.6, duration: 0.8 }}
+                className="flex flex-col md:flex-row gap-4 justify-center pt-8"
+              >
+                <Link to="/book" className="w-full md:w-auto">
+                  <Button className="w-full md:w-auto h-14 px-10 text-lg rounded-full bg-accent text-accent-foreground hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg shadow-accent/20">
+                    Book an Artist
+                  </Button>
+                </Link>
+                <Link to="/contact" className="w-full md:w-auto">
+                  <Button variant="outline" className="w-full md:w-auto h-14 px-10 text-lg rounded-full border-border hover:bg-muted hover:scale-105 transition-all duration-300">
+                    Work With Us
+                  </Button>
+                </Link>
+              </motion.div>
             </div>
           </div>
-        </RetroWindow>
+        </div>
       </section>
     </div>
   );
 }
 
-function ServiceWindow({ icon, title, desc, delay }: { icon: any, title: string, desc: string, delay: number }) {
+function ServiceCard({ icon, title, desc, delay }: { icon: any, title: string, desc: string, delay: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay }}
+      transition={{ delay, duration: 0.5 }}
+      className="h-full relative group"
     >
-      <RetroWindow title={title} icon={icon} className="h-full hover:-translate-y-1 transition-transform duration-200">
-        <div className="flex flex-col h-full justify-between gap-4">
-          <p className="text-zinc-400 text-sm font-mono leading-relaxed border-l-2 border-zinc-800 pl-3">
+      <Link to="/services" className="block h-full">
+        <div className="h-full bg-card rounded-3xl border border-border p-8 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 relative overflow-hidden flex flex-col">
+          <BorderBeam size={150} duration={10} colorFrom="transparent" colorTo="var(--color-secondary)" className="opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          
+          <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center text-foreground mb-6 group-hover:scale-110 group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+            {icon}
+          </div>
+          
+          <h3 className="text-xl font-medium mb-3">{title}</h3>
+          
+          <p className="text-muted-foreground text-sm leading-relaxed flex-1">
             {desc}
           </p>
-          <div className="flex justify-end">
-            <div className="w-4 h-4 bg-[#CCFF00] animate-pulse"></div>
+          
+          <div className="mt-6 flex items-center text-sm font-medium text-foreground opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+            Learn more <ArrowRight className="ml-2 w-4 h-4" />
           </div>
         </div>
-      </RetroWindow>
+      </Link>
     </motion.div>
   );
 }

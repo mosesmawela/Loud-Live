@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Artist, DevelopmentStage, Release } from "@/types";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, LineChart, Line } from "recharts";
+import { cn } from "@/lib/utils";
 
 interface ArtistDetailProps {
   artist: Artist;
@@ -36,15 +37,15 @@ export function ArtistDetail({ artist, onBack }: ArtistDetailProps) {
   return (
     <div className="h-full flex flex-col bg-background text-foreground overflow-hidden">
       {/* Header */}
-      <div className="border-b-2 border-border p-6 bg-card flex justify-between items-center shrink-0">
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" onClick={onBack} className="hover:bg-accent/10">
+      <div className="border-b border-border p-8 bg-card flex justify-between items-center shrink-0">
+        <div className="flex items-center gap-6">
+          <Button variant="ghost" onClick={onBack} className="hover:bg-muted rounded-full w-12 h-12 p-0 flex items-center justify-center">
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
-            <h1 className="text-3xl font-black uppercase tracking-tight">{artist.name}</h1>
-            <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground mt-1">
-              <span className="bg-accent/10 text-accent px-2 py-0.5 rounded uppercase font-bold border border-accent/20">
+            <h1 className="text-4xl font-medium tracking-tight">{artist.name}</h1>
+            <div className="flex items-center gap-3 text-sm text-muted-foreground mt-2">
+              <span className="bg-muted text-foreground px-3 py-1 rounded-full font-medium">
                 {artist.stage}
               </span>
               <span>•</span>
@@ -54,28 +55,28 @@ export function ArtistDetail({ artist, onBack }: ArtistDetailProps) {
             </div>
           </div>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" className="border-border hover:bg-card">
+        <div className="flex gap-3">
+          <Button variant="outline" className="border-border hover:bg-muted rounded-full px-6">
             <Share2 className="w-4 h-4 mr-2" /> Share Profile
           </Button>
-          <Button className="bg-accent text-accent-foreground font-bold hover:bg-accent/90">
+          <Button className="bg-foreground text-background font-medium hover:bg-foreground/90 rounded-full px-6 shadow-sm">
             Edit Profile
           </Button>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="border-b-2 border-border bg-background px-6 flex gap-1 overflow-x-auto shrink-0">
+      <div className="border-b border-border bg-background px-8 flex gap-2 overflow-x-auto shrink-0">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`
-              flex items-center gap-2 px-6 py-4 text-sm font-bold uppercase tracking-wide border-b-2 transition-colors
-              ${activeTab === tab.id 
-                ? "border-accent text-accent bg-accent/5" 
-                : "border-transparent text-muted-foreground hover:text-foreground hover:bg-card"}
-            `}
+            className={cn(
+              "flex items-center gap-2 px-6 py-5 text-sm font-medium tracking-wide border-b-2 transition-all",
+              activeTab === tab.id 
+                ? "border-foreground text-foreground" 
+                : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50"
+            )}
           >
             <tab.icon className="w-4 h-4" />
             {tab.label}
@@ -92,7 +93,7 @@ export function ArtistDetail({ artist, onBack }: ArtistDetailProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="h-full"
+            className="h-full max-w-7xl mx-auto"
           >
             {activeTab === "overview" && <OverviewTab artist={artist} />}
             {activeTab === "rights" && <RightsRevenueTab artist={artist} />}
@@ -112,17 +113,17 @@ function OverviewTab({ artist }: { artist: Artist }) {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       {/* Left Column: Development Tracker */}
       <div className="lg:col-span-2 space-y-8">
-        <Card className="border-2 border-border shadow-[4px_4px_0px_0px_var(--color-foreground)]">
-          <CardHeader className="border-b border-border bg-card/50">
-            <CardTitle className="uppercase flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-accent" />
+        <Card className="border border-border shadow-sm rounded-3xl overflow-hidden bg-card">
+          <CardHeader className="border-b border-border bg-muted/30 pb-6">
+            <CardTitle className="flex items-center gap-2 font-medium text-lg">
+              <TrendingUp className="w-5 h-5 text-muted-foreground" />
               Artist Development Tracker
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-6">
+          <CardContent className="p-8">
             <div className="space-y-8 relative">
               {/* Progress Line */}
-              <div className="absolute left-4 top-4 bottom-4 w-0.5 bg-border z-0" />
+              <div className="absolute left-4 top-4 bottom-4 w-px bg-border z-0" />
               
               {DEVELOPMENT_STAGES.map((stage, index) => {
                 const isCompleted = index <= currentStageIndex;
@@ -131,22 +132,22 @@ function OverviewTab({ artist }: { artist: Artist }) {
                 return (
                   <div key={stage} className="relative pl-12 z-10">
                     <div 
-                      className={`
-                        absolute left-[10px] top-1 w-4 h-4 rounded-full border-2 
-                        ${isCompleted ? "bg-accent border-accent" : "bg-background border-border"}
-                        ${isCurrent ? "ring-4 ring-accent/20" : ""}
-                      `} 
+                      className={cn(
+                        "absolute left-[11px] top-1.5 w-2.5 h-2.5 rounded-full transition-all duration-300",
+                        isCompleted ? "bg-foreground" : "bg-muted border border-border",
+                        isCurrent && "ring-4 ring-foreground/20 scale-125"
+                      )} 
                     />
-                    <div className={`
-                      p-4 border border-border bg-card transition-all
-                      ${isCurrent ? "border-accent shadow-md" : "opacity-70"}
-                    `}>
-                      <h4 className="font-bold uppercase text-sm mb-1 flex justify-between">
+                    <div className={cn(
+                      "p-5 rounded-2xl border transition-all duration-300",
+                      isCurrent ? "border-foreground bg-card shadow-sm" : "border-transparent bg-transparent opacity-60 hover:opacity-100"
+                    )}>
+                      <h4 className="font-medium text-base mb-1 flex items-center justify-between">
                         {stage}
-                        {isCompleted && <CheckCircle className="w-4 h-4 text-accent" />}
+                        {isCompleted && <CheckCircle className="w-4 h-4 text-emerald-500" />}
                       </h4>
                       {isCurrent && (
-                        <p className="text-xs text-muted-foreground mt-2">
+                        <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
                           Current Focus: Building consistent content output and growing fanbase engagement.
                         </p>
                       )}
@@ -159,35 +160,35 @@ function OverviewTab({ artist }: { artist: Artist }) {
         </Card>
 
         {/* Brand Snapshot */}
-        <div className="grid grid-cols-2 gap-4">
-          <Card className="border border-border bg-card">
-            <CardContent className="p-6">
-              <div className="text-xs text-muted-foreground uppercase mb-2">Brand Lane</div>
-              <div className="text-xl font-black uppercase">{artist.brand_snapshot.lane}</div>
+        <div className="grid grid-cols-2 gap-6">
+          <Card className="border border-border bg-card rounded-3xl shadow-sm hover:border-foreground/20 transition-colors">
+            <CardContent className="p-8">
+              <div className="text-sm text-muted-foreground font-medium mb-3">Brand Lane</div>
+              <div className="text-2xl font-medium tracking-tight">{artist.brand_snapshot.lane}</div>
             </CardContent>
           </Card>
-          <Card className="border border-border bg-card">
-            <CardContent className="p-6">
-              <div className="text-xs text-muted-foreground uppercase mb-2">Target Audience</div>
-              <div className="text-xl font-black uppercase">{artist.brand_snapshot.audience}</div>
+          <Card className="border border-border bg-card rounded-3xl shadow-sm hover:border-foreground/20 transition-colors">
+            <CardContent className="p-8">
+              <div className="text-sm text-muted-foreground font-medium mb-3">Target Audience</div>
+              <div className="text-2xl font-medium tracking-tight">{artist.brand_snapshot.audience}</div>
             </CardContent>
           </Card>
         </div>
       </div>
 
-      {/* Right Column: Quick Stats */}
+      {/* Right Column: Quick Actions */}
       <div className="space-y-6">
-        <div className="bg-accent text-accent-foreground p-6 border-2 border-foreground">
-          <h3 className="font-black uppercase text-lg mb-4">Quick Actions</h3>
-          <div className="space-y-2">
-            <Button variant="secondary" className="w-full justify-start bg-background/20 hover:bg-background/30 border-none text-accent-foreground">
-              <Mic2 className="w-4 h-4 mr-2" /> Add A&R Note
+        <div className="bg-card rounded-3xl p-8 border border-border shadow-sm">
+          <h3 className="font-medium text-lg mb-6">Quick Actions</h3>
+          <div className="space-y-3">
+            <Button variant="outline" className="w-full justify-start h-14 rounded-2xl border-border hover:bg-muted transition-all text-foreground font-medium">
+              <Mic2 className="w-5 h-5 mr-3 text-muted-foreground" /> Add A&R Note
             </Button>
-            <Button variant="secondary" className="w-full justify-start bg-background/20 hover:bg-background/30 border-none text-accent-foreground">
-              <Calendar className="w-4 h-4 mr-2" /> Schedule Release
+            <Button variant="outline" className="w-full justify-start h-14 rounded-2xl border-border hover:bg-muted transition-all text-foreground font-medium">
+              <Calendar className="w-5 h-5 mr-3 text-muted-foreground" /> Schedule Release
             </Button>
-            <Button variant="secondary" className="w-full justify-start bg-background/20 hover:bg-background/30 border-none text-accent-foreground">
-              <FileText className="w-4 h-4 mr-2" /> Generate Contract
+            <Button variant="outline" className="w-full justify-start h-14 rounded-2xl border-border hover:bg-muted transition-all text-foreground font-medium">
+              <FileText className="w-5 h-5 mr-3 text-muted-foreground" /> Generate Contract
             </Button>
           </div>
         </div>
@@ -226,91 +227,92 @@ function RightsRevenueTab({ artist }: { artist: Artist }) {
   return (
     <div className="space-y-8">
       {/* Revenue Dashboard */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="bg-card border border-border">
-          <CardContent className="p-6">
-            <div className="text-xs text-muted-foreground uppercase mb-1">Streaming (Monthly)</div>
-            <div className="text-2xl font-black">R {revenue.streaming.toLocaleString()}</div>
-            <div className="text-xs text-green-500 font-mono flex items-center mt-1">
-              <TrendingUp className="w-3 h-3 mr-1" /> +12%
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card className="bg-card border border-border rounded-3xl shadow-sm hover:border-foreground/20 transition-colors">
+          <CardContent className="p-8">
+            <div className="text-sm text-muted-foreground font-medium mb-3">Streaming (Monthly)</div>
+            <div className="text-3xl font-medium tracking-tight">R {revenue.streaming.toLocaleString()}</div>
+            <div className="text-sm text-emerald-500 font-medium flex items-center mt-2">
+              <TrendingUp className="w-4 h-4 mr-1" /> +12%
             </div>
           </CardContent>
         </Card>
-        <Card className="bg-card border border-border">
-          <CardContent className="p-6">
-            <div className="text-xs text-muted-foreground uppercase mb-1">YouTube Revenue</div>
-            <div className="text-2xl font-black">R {revenue.youtube.toLocaleString()}</div>
+        <Card className="bg-card border border-border rounded-3xl shadow-sm hover:border-foreground/20 transition-colors">
+          <CardContent className="p-8">
+            <div className="text-sm text-muted-foreground font-medium mb-3">YouTube Revenue</div>
+            <div className="text-3xl font-medium tracking-tight">R {revenue.youtube.toLocaleString()}</div>
           </CardContent>
         </Card>
-        <Card className="bg-card border border-border">
-          <CardContent className="p-6">
-            <div className="text-xs text-muted-foreground uppercase mb-1">Live Performance</div>
-            <div className="text-2xl font-black">R {revenue.performance.toLocaleString()}</div>
+        <Card className="bg-card border border-border rounded-3xl shadow-sm hover:border-foreground/20 transition-colors">
+          <CardContent className="p-8">
+            <div className="text-sm text-muted-foreground font-medium mb-3">Live Performance</div>
+            <div className="text-3xl font-medium tracking-tight">R {revenue.performance.toLocaleString()}</div>
           </CardContent>
         </Card>
-        <Card className="bg-accent text-accent-foreground border border-foreground">
-          <CardContent className="p-6">
-            <div className="text-xs opacity-80 uppercase mb-1">Campaign ROI</div>
-            <div className="text-2xl font-black">{revenue.campaignRoi}%</div>
+        <Card className="bg-foreground text-background rounded-3xl shadow-md">
+          <CardContent className="p-8">
+            <div className="text-sm opacity-80 font-medium mb-3">Campaign ROI</div>
+            <div className="text-3xl font-medium tracking-tight">{revenue.campaignRoi}%</div>
           </CardContent>
         </Card>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Revenue Chart */}
-        <Card className="lg:col-span-2 border-2 border-border">
-          <CardHeader>
-            <CardTitle className="uppercase">Revenue History</CardTitle>
+        <Card className="lg:col-span-2 border border-border rounded-3xl shadow-sm bg-card">
+          <CardHeader className="pb-2">
+            <CardTitle className="font-medium text-lg">Revenue History</CardTitle>
           </CardHeader>
-          <CardContent className="h-[300px]">
+          <CardContent className="h-[350px] p-6">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={revenue.history}>
-                <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `R${value/1000}k`} />
+              <BarChart data={revenue.history} margin={{ top: 20, right: 0, left: -20, bottom: 0 }}>
+                <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} dy={10} />
+                <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `R${value/1000}k`} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: 'var(--color-card)', borderColor: 'var(--color-border)' }}
-                  itemStyle={{ color: 'var(--color-foreground)' }}
+                  cursor={{ fill: 'hsl(var(--muted))', opacity: 0.4 }}
+                  contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
+                  itemStyle={{ color: 'hsl(var(--foreground))', fontWeight: 500 }}
                 />
-                <Bar dataKey="amount" fill="var(--color-accent)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="amount" fill="hsl(var(--foreground))" radius={[6, 6, 6, 6]} barSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
         {/* Rights Tracker */}
-        <Card className="border-2 border-border">
-          <CardHeader>
-            <CardTitle className="uppercase flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-accent" />
+        <Card className="border border-border rounded-3xl shadow-sm bg-card">
+          <CardHeader className="pb-4">
+            <CardTitle className="flex items-center gap-2 font-medium text-lg">
+              <ShieldCheck className="w-5 h-5 text-muted-foreground" />
               Rights Tracker
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="space-y-4">
-              <div className="flex justify-between border-b border-border pb-2">
+          <CardContent className="space-y-8">
+            <div className="space-y-5">
+              <div className="flex justify-between items-center border-b border-border pb-4">
                 <span className="text-sm text-muted-foreground">Master Owner</span>
-                <span className="font-bold">{rights.masterOwner}</span>
+                <span className="font-medium">{rights.masterOwner}</span>
               </div>
-              <div className="flex justify-between border-b border-border pb-2">
+              <div className="flex justify-between items-center border-b border-border pb-4">
                 <span className="text-sm text-muted-foreground">Publishing</span>
-                <span className="font-bold">{rights.publishingOwner}</span>
+                <span className="font-medium">{rights.publishingOwner}</span>
               </div>
-              <div className="flex justify-between border-b border-border pb-2">
+              <div className="flex justify-between items-center border-b border-border pb-4">
                 <span className="text-sm text-muted-foreground">Distributor</span>
-                <span className="font-bold">{rights.distributor}</span>
+                <span className="font-medium">{rights.distributor}</span>
               </div>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase mb-3">Splits Breakdown</h4>
-              <div className="space-y-2">
+              <h4 className="text-sm font-medium mb-4 text-muted-foreground">Splits Breakdown</h4>
+              <div className="space-y-3">
                 {rights.splits.map((split, i) => (
-                  <div key={i} className="flex items-center justify-between bg-card p-2 border border-border">
+                  <div key={i} className="flex items-center justify-between bg-muted/50 p-4 rounded-2xl border border-border/50">
                     <div>
-                      <div className="font-bold text-sm">{split.holder}</div>
-                      <div className="text-xs text-muted-foreground">{split.role}</div>
+                      <div className="font-medium text-sm">{split.holder}</div>
+                      <div className="text-xs text-muted-foreground mt-0.5">{split.role}</div>
                     </div>
-                    <div className="font-mono font-bold text-accent">{split.percentage}%</div>
+                    <div className="font-medium text-lg">{split.percentage}%</div>
                   </div>
                 ))}
               </div>
@@ -349,42 +351,43 @@ function ReleasesTab({ artist }: { artist: Artist }) {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h2 className="text-xl font-black uppercase">Release Command Center</h2>
-        <Button className="bg-accent text-accent-foreground font-bold">
+        <h2 className="text-2xl font-medium tracking-tight">Release Command Center</h2>
+        <Button className="bg-foreground text-background font-medium rounded-full px-6 shadow-sm">
           <Upload className="w-4 h-4 mr-2" /> New Release
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-6">
         {releases.map((release) => (
-          <Card key={release.id} className="border-2 border-border hover:border-accent transition-colors group">
-            <CardContent className="p-6">
-              <div className="flex flex-col md:flex-row justify-between gap-6">
+          <Card key={release.id} className="border border-border rounded-3xl shadow-sm hover:shadow-md transition-all group overflow-hidden bg-card">
+            <CardContent className="p-0">
+              <div className="flex flex-col md:flex-row">
                 {/* Release Info */}
-                <div className="flex gap-4">
-                  <div className="w-24 h-24 bg-muted border border-border flex items-center justify-center">
+                <div className="p-8 flex gap-6 md:w-1/3 bg-muted/20 border-r border-border">
+                  <div className="w-24 h-24 bg-card border border-border rounded-2xl flex items-center justify-center shadow-sm shrink-0">
                     <Music className="w-8 h-8 text-muted-foreground" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className={`px-2 py-0.5 text-[10px] font-bold uppercase border ${
-                        release.status === 'Live' ? 'bg-green-500/10 text-green-500 border-green-500/20' : 
-                        release.status === 'Scheduled' ? 'bg-blue-500/10 text-blue-500 border-blue-500/20' : 
-                        'bg-muted text-muted-foreground border-border'
-                      }`}>
+                  <div className="flex flex-col justify-center">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className={cn(
+                        "px-2.5 py-1 text-xs font-medium rounded-full",
+                        release.status === 'Live' ? 'bg-emerald-500/10 text-emerald-600' : 
+                        release.status === 'Scheduled' ? 'bg-blue-500/10 text-blue-600' : 
+                        'bg-muted text-muted-foreground'
+                      )}>
                         {release.status}
                       </span>
-                      <span className="text-xs text-muted-foreground font-mono">{release.type}</span>
+                      <span className="text-xs text-muted-foreground font-medium bg-muted px-2.5 py-1 rounded-full">{release.type}</span>
                     </div>
-                    <h3 className="text-2xl font-black uppercase">{release.title}</h3>
-                    <p className="text-sm font-mono text-muted-foreground mt-1">Release: {release.releaseDate}</p>
+                    <h3 className="text-xl font-medium tracking-tight">{release.title}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">Release: {release.releaseDate}</p>
                   </div>
                 </div>
 
                 {/* Checklist */}
-                <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-4 items-center">
+                <div className="p-8 flex-1 grid grid-cols-2 md:grid-cols-4 gap-6 items-center">
                   <StatusItem label="Cover Art" status={release.coverArtApproved ? "done" : "pending"} />
                   <StatusItem label="Assets" status={release.assetsUploaded ? "done" : "pending"} />
                   <StatusItem label="Distribution" status={release.distributionStatus === "Live" ? "done" : release.distributionStatus === "Submitted" ? "progress" : "pending"} />
@@ -392,9 +395,9 @@ function ReleasesTab({ artist }: { artist: Artist }) {
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-col justify-center gap-2">
-                  <Button variant="outline" size="sm" className="border-border">Manage</Button>
-                  <Button variant="ghost" size="sm" className="text-muted-foreground">Details</Button>
+                <div className="p-8 flex flex-col justify-center gap-3 border-l border-border bg-muted/10">
+                  <Button variant="outline" className="rounded-xl border-border hover:bg-muted w-full">Manage</Button>
+                  <Button variant="ghost" className="rounded-xl text-muted-foreground hover:text-foreground w-full">Details</Button>
                 </div>
               </div>
             </CardContent>
@@ -408,12 +411,17 @@ function ReleasesTab({ artist }: { artist: Artist }) {
 function StatusItem({ label, status }: { label: string, status: "done" | "pending" | "progress" }) {
   return (
     <div className="flex flex-col items-center text-center">
-      <div className={`w-3 h-3 rounded-full mb-2 ${
-        status === "done" ? "bg-green-500" : 
-        status === "progress" ? "bg-yellow-500 animate-pulse" : 
-        "bg-muted"
-      }`} />
-      <span className="text-[10px] font-bold uppercase text-muted-foreground">{label}</span>
+      <div className={cn(
+        "w-8 h-8 rounded-full mb-3 flex items-center justify-center",
+        status === "done" ? "bg-emerald-500/10 text-emerald-500" : 
+        status === "progress" ? "bg-blue-500/10 text-blue-500" : 
+        "bg-muted text-muted-foreground"
+      )}>
+        {status === "done" && <CheckCircle className="w-4 h-4" />}
+        {status === "progress" && <div className="w-2 h-2 rounded-full bg-current animate-pulse" />}
+        {status === "pending" && <div className="w-1.5 h-1.5 rounded-full bg-current opacity-50" />}
+      </div>
+      <span className="text-xs font-medium text-muted-foreground">{label}</span>
     </div>
   );
 }
@@ -426,36 +434,40 @@ function VaultTab({ artist }: { artist: Artist }) {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h2 className="text-xl font-black uppercase">Document Vault</h2>
-        <Button variant="outline" className="border-border">
+        <h2 className="text-2xl font-medium tracking-tight">Document Vault</h2>
+        <Button variant="outline" className="rounded-full px-6 border-border hover:bg-muted">
           <Upload className="w-4 h-4 mr-2" /> Upload Document
         </Button>
       </div>
 
-      <div className="bg-card border border-border rounded-lg overflow-hidden">
+      <div className="bg-card border border-border rounded-3xl overflow-hidden shadow-sm">
         <table className="w-full text-sm text-left">
-          <thead className="bg-muted text-muted-foreground font-mono uppercase text-xs">
+          <thead className="bg-muted/50 text-muted-foreground font-medium text-xs border-b border-border">
             <tr>
-              <th className="p-4">Document Name</th>
-              <th className="p-4">Type</th>
-              <th className="p-4">Date Added</th>
-              <th className="p-4 text-right">Actions</th>
+              <th className="p-6 font-medium">Document Name</th>
+              <th className="p-6 font-medium">Type</th>
+              <th className="p-6 font-medium">Date Added</th>
+              <th className="p-6 text-right font-medium">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {documents.map((doc, i) => (
-              <tr key={i} className="hover:bg-accent/5 transition-colors">
-                <td className="p-4 font-medium flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-muted-foreground" />
+              <tr key={i} className="hover:bg-muted/30 transition-colors">
+                <td className="p-6 font-medium flex items-center gap-3 text-foreground">
+                  <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center">
+                    <FileText className="w-4 h-4 text-muted-foreground" />
+                  </div>
                   {doc.name}
                 </td>
-                <td className="p-4 text-muted-foreground">{doc.type}</td>
-                <td className="p-4 font-mono text-xs">{doc.date}</td>
-                <td className="p-4 text-right">
-                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-                    <Download className="w-4 h-4" />
+                <td className="p-6 text-muted-foreground">
+                  <span className="bg-muted px-2.5 py-1 rounded-full text-xs font-medium">{doc.type}</span>
+                </td>
+                <td className="p-6 text-muted-foreground text-sm">{doc.date}</td>
+                <td className="p-6 text-right">
+                  <Button variant="ghost" size="sm" className="h-10 w-10 p-0 rounded-full hover:bg-muted">
+                    <Download className="w-4 h-4 text-muted-foreground" />
                   </Button>
                 </td>
               </tr>

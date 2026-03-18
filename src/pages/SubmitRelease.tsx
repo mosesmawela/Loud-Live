@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { AsyncButton } from "@/components/ui/async-button";
 import { ArrowRight, Music, Upload, User, Play, CheckCircle, Disc, DollarSign, Radio } from "lucide-react";
+import { toast } from "sonner";
 
 export default function SubmitRelease() {
   const [step, setStep] = useState(1);
@@ -39,6 +40,10 @@ export default function SubmitRelease() {
   };
 
   const handleNext = () => {
+    if (step === 1 && (!formData.artistName || !formData.title)) {
+      toast.error("Please fill in required fields (Artist Name, Title)");
+      return;
+    }
     setStep(step + 1);
   };
 
@@ -46,23 +51,22 @@ export default function SubmitRelease() {
     setLoading(true);
     
     try {
-      const res = await fetch("/api/submissions/release", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Mock response
+      const mockData = {
+        readinessScore: 78
+      };
+
+      setReadinessScore(mockData.readinessScore);
+      setSuccess(true);
+      toast.success("Release submitted successfully!", {
+        description: "Our team will review the assets shortly."
       });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        setReadinessScore(data.readinessScore);
-        setSuccess(true);
-      } else {
-        alert("Submission failed: " + data.error);
-      }
     } catch (err) {
       console.error(err);
-      alert("System error. Please try again.");
+      toast.error("System error. Please try again.");
     } finally {
       setLoading(false);
     }

@@ -9,14 +9,27 @@ export default function AdminOverview() {
     totalReleases: 0,
     totalCampaigns: 0,
     revenue: 0,
-    growth: []
+    growth: [] as any[]
   });
 
   useEffect(() => {
-    fetch("/api/admin/stats")
-      .then(res => res.json())
-      .then(data => setStats(data))
-      .catch(err => console.error("Failed to fetch stats", err));
+    // Simulate API call
+    setTimeout(() => {
+      setStats({
+        totalArtists: 124,
+        totalReleases: 45,
+        totalCampaigns: 12,
+        revenue: 150000,
+        growth: [
+          { name: "Jan", submissions: 10 },
+          { name: "Feb", submissions: 25 },
+          { name: "Mar", submissions: 40 },
+          { name: "Apr", submissions: 30 },
+          { name: "May", submissions: 50 },
+          { name: "Jun", submissions: 45 },
+        ]
+      });
+    }, 1000);
   }, []);
 
   return (
@@ -56,7 +69,7 @@ export default function AdminOverview() {
         <RetroWindow title="GROWTH_METRICS.XLS" className="h-80">
           <div className="flex items-end justify-between h-full p-4 gap-2">
             {stats.growth?.map((item: any, i: number) => (
-              <div key={i} className="flex flex-col items-center gap-2 w-full">
+              <div key={i} className="flex flex-col items-center gap-2 w-full h-full justify-end">
                 <div 
                   className="w-full bg-black hover:bg-[#CCFF00] transition-colors rounded-t-sm relative group"
                   style={{ height: `${(item.submissions / 50) * 100}%` }}

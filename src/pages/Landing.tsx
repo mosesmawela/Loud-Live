@@ -13,14 +13,10 @@ export default function Landing() {
         animate={{ opacity: 1, scale: 1 }}
         className="z-10 text-center max-w-4xl border-2 border-border bg-card p-12 shadow-[8px_8px_0px_0px_var(--color-accent)]"
       >
-        <div className="inline-block bg-accent text-accent-foreground px-4 py-1 font-mono text-sm font-bold mb-8 border-2 border-foreground">
-          SYSTEM ONLINE v1.0
-        </div>
-        
         <img 
           src="https://ik.imagekit.io/mosesmawela/Loud%20Live/LOUD%20LIVE.webp" 
           alt="LOUD LIVE" 
-          className="h-32 md:h-48 w-auto mx-auto mb-8 dark:invert transition-all duration-300"
+          className="h-40 md:h-56 w-auto mx-auto mb-8 dark:invert transition-all duration-300"
         />
         
         <p className="text-xl md:text-2xl text-muted-foreground mb-12 font-mono tracking-tight border-y-2 border-border py-4">
